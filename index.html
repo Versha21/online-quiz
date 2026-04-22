@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quizzly — Notes & Quiz</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="site">
+        <a href="#" class="logo" onclick="showHome();return false;">
+            <span class="badge">✨</span> Quizzly
+        </a>
+
+        <nav class="row">
+            <button class="btn" onclick="showHome()">Home</button>
+            <button class="btn" onclick="showScores()">🏆 Scores</button>
+            <button class="btn" onclick="showLogin()">🔐 Login</button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- HOME -->
+        <section id="view-home">
+            <div class="hero">
+                <div class="pill">📚 Learn • 🎯 Quiz • 🏆 Score</div>
+                <h1>Take a quiz. Get smarter.</h1>
+                <p class="muted">
+                    Pick a topic, study the notes, then race the clock.
+                </p>
+                <button class="btn primary"
+                    onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">
+                    Browse topics ↓
+                </button>
+            </div>
+
+            <h2 id="topics">Topics</h2>
+            <div id="topic-grid" class="grid"></div>
+        </section>
+
+        <!-- TOPIC -->
+        <section id="view-topic" class="hidden">
+            <button class="btn" onclick="showHome()">← All topics</button>
+            <div id="topic-header"></div>
+            <button class="btn primary" onclick="startQuiz()">▶ Play quiz</button>
+            <div class="card notes" id="topic-notes"></div>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="view-quiz" class="hidden">
+            <div class="quiz-top">
+                <h2 id="quiz-title"></h2>
+                <div class="timer" id="timer">20</div>
+            </div>
+
+            <div class="progress">
+                <div id="progress-bar"></div>
+            </div>
+
+            <div id="qcount" class="muted"></div>
+
+            <div class="card">
+                <h3 id="question"></h3>
+                <div id="options" class="options"></div>
+            </div>
+        </section>
+
+        <!-- RESULT -->
+        <section id="view-result" class="hidden">
+            <div class="card result-card">
+                <div class="muted">You scored</div>
+                <div id="final-score" class="big-score">0/0</div>
+                <div id="final-time" class="muted"></div>
+
+                <div class="row center">
+                    <button class="btn primary" onclick="startQuiz()">🔁 Try again</button>
+                    <button class="btn" onclick="showHome()">🏠 Home</button>
+                    <button class="btn accent" onclick="showScores()">🏆 Scores</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCORES -->
+        <section id="view-scores" class="hidden">
+            <button class="btn" onclick="showHome()">← Back</button>
+            <h1>🏆 Your scores</h1>
+            <div id="scoreboard" class="card"></div>
+            <button class="btn" onclick="clearScores()">Clear</button>
+        </section>
+
+      <!-- LOGIN / SIGNUP -->
+<section id="view-login" class="hidden">
+  <div class="card" style="max-width:400px;margin:auto;text-align:center;">
+
+    <h2 id="form-title">Login</h2>
+
+    <input id="username" placeholder="Username" class="input"><br><br>
+    <input id="password" type="password" placeholder="Password" class="input"><br><br>
+
+    <button class="btn primary" onclick="submitForm()">Submit</button>
+
+    <p onclick="toggleForm()" style="cursor:pointer;color:blue;margin-top:10px;">
+      Switch to Signup
+    </p>
+
+    <br>
+    <button class="btn" onclick="showHome()">⬅ Back</button>
+
+  </div>
+</section>
+    </main>
+
+    <footer>Built with HTML, CSS & JS · Quizzly</footer>
+
+    <!-- JS (IMPORTANT ORDER) -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
