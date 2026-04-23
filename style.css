@@ -29,33 +29,57 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); }
 .container { max-width: 980px; margin: 0 auto; padding: 1.5rem; }
 
 header.site {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 1rem 1.5rem; border-bottom: 2px solid var(--ink);
-  background: var(--card);
-}
-.logo { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.2rem; text-decoration: none; color: inherit; }
-.badge {
-  width: 36px; height: 36px; border-radius: 10px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  border: 2px solid var(--ink); box-shadow: var(--shadow);
-  display: grid; place-items: center; color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #ffffff;
+  border-bottom: 2px solid #1f1235;
 }
 
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-decoration: none;
+  color: #1f1235;
+}
+
+.logo-text {
+  font-family: "Fraunces", serif;
+}
+
+/* NAV BUTTONS */
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* BUTTON IMPROVE */
 .btn {
-  display: inline-flex; align-items: center; gap: .4rem;
-  padding: .7rem 1.1rem; border: 2px solid var(--ink); border-radius: 12px;
-  background: var(--card); font-weight: 700; cursor: pointer;
-  box-shadow: var(--shadow); transition: transform .1s, box-shadow .1s;
-  font-size: .95rem; color: var(--ink); text-decoration: none;
-  font-family: inherit;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 2px solid #1f1235;
+  background: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 3px 3px 0 #1f1235;
 }
-.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 var(--ink); }
-.btn.primary { background: var(--primary); color: white; }
-.btn.accent { background: var(--accent); color: white; }
 
-.row { display: flex; gap: .6rem; flex-wrap: wrap; }
-.row.center { justify-content: center; margin-top: 1.5rem; }
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1f1235;
+}
 
+/* LOGIN BUTTON SPECIAL */
+.btn.primary {
+  background:#ec4899;
+  color: white;
+}
 .grid {
   display: grid; gap: 1.2rem;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
